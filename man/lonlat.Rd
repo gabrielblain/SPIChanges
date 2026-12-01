@@ -17,7 +17,6 @@ A matrix with 2841 rows and 2 columns:
 }
 \source{
 Data generated using information from the Instituto Brasileiro de Geografia e Estatística (IBGE).
-For more information, visit: \url{https://www.ibge.gov.br/}
 }
 \usage{
 lonlat

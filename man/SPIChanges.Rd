@@ -22,16 +22,6 @@ Default is \code{Yes}.}
 \value{
 A \code{list} object with:
 \describe{
-\item{data.week}{The Rainfall amounts, SPI, cumulative probability of the SPI values under the stationary
-approach, cumulative probability of the SPI values under the non-stationary approach,
-and the changes in the frequency of below zero SPI values caused by the changes in rainfall patterns.}
-\item{model.selection}{The generalized additive model that best fits the rainfall series}
-\item{Changes.Freq.Drought}{changes in the frequency of zero precipitation, moderate to extreme,
-severe to extreme and extreme drought events,as categorized by the SPI classification system,
-caused by the changes in rainfall patterns.
-Changes in the precipitation amounts associated describing normal conditions is also shown.}
-\item{Statistics}{Year to year changes in the expected frequency of moderate to extreme, severe to extreme
-and extreme drought events.}
 \item{data.week}{The Rainfall amounts, \acronym{SPI}, cumulative
 probability of the \acronym{SPI} values under the stationary approach,
 cumulative probability of the \acronym{SPI} values under the non-stationary
@@ -63,12 +53,9 @@ and the selected model is used to compute the cumulative probability of each
 precipitation amount under changing climate conditions. These nonstationary probabilities
 are then compared with those from the original, stationary SPI algorithm to identify
 whether the frequency of drought events has increased or decreased over time.
-
-For detailed explanations of the gamma-based models and the model selection procedure,
-please refer to the README and Vignettes included in the package.
 }
 \examples{
 
 rainTS4 <- rainTS4
-Changes_SPI <- SPIChanges(rain.at.TS=rainTS4, only.linear = "yes")
+Changes_SPI <- SPIChanges(rain.at.TS = rainTS4, only.linear = "Yes")
 }

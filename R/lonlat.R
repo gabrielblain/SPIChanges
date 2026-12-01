@@ -10,5 +10,4 @@
 #'  ...
 #' }
 #' @source Data generated using information from the Instituto Brasileiro de Geografia e Estatística (IBGE).
-#' For more information, visit: <https://www.ibge.gov.br/>
 "lonlat"

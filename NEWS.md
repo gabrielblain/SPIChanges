@@ -1,3 +1,9 @@
+# SPIChanges v0.4.0
+
+## Minor Changes
+
+*   Replaced the `dglm` dependencies with `gamlss` and `gamlss.dist`.
+
 # SPIChanges v0.3.0
 
 ## Minor Changes

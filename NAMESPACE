@@ -2,11 +2,17 @@
 
 export(SPIChanges)
 export(TSaggreg)
-importFrom(brglm2,
-  brglmControl,
-  brglmFit
+importFrom(MuMIn,AICc)
+importFrom(brglm2,brglmFit)
+importFrom(gamlss,
+  GAIC,
+  gamlss
 )
-importFrom(dglm,dglm)
+importFrom(gamlss.dist,
+  GA,
+  pGA,
+  qGA
+)
 importFrom(lubridate,
   day,
   month,
@@ -14,15 +20,14 @@ importFrom(lubridate,
   year
 )
 importFrom(rlang,arg_match)
+importFrom(spsUtil,quiet)
 importFrom(stats,
-  Gamma,
+  as.formula,
   binomial,
   fitted,
   glm,
   na.omit,
-  pgamma,
   predict,
-  qgamma,
   qnorm
 )
 importFrom(zoo,rollsum)

@@ -1,7 +1,7 @@
 Package: SPIChanges
 Title: Improves the Interpretation of the Standardized Precipitation Index
     Under Changing Climate Conditions
-Version: 0.3.0
+Version: 0.3.0.9000
 Authors@R: c(
     person("Gabriel Constantino", "Blain", , "gabriel.blain@sp.gov.br", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-8832-7734")),
@@ -24,10 +24,13 @@ BugReports: https://github.com/gabrielblain/SPIChanges/issues
 Depends: 
     R (>= 3.5)
 Imports:
-    dglm,
+    gamlss,
+    gamlss.dist,
     lubridate,
+    MuMIn,
     rlang,
     stats,
+    spsUtil,
     brglm2,
     zoo
 Suggests: 
@@ -57,4 +60,4 @@ Encoding: UTF-8
 Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE, roclets = c("collate", "namespace", "rd", "roxyglobals::global_roclet"))
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
