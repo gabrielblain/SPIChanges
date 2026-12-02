@@ -3,6 +3,7 @@
 ## Minor Changes
 
 *   Replaced the `dglm` dependencies with `gamlss` and `gamlss.dist`.
+*   Removed non-ASCII characters
 
 # SPIChanges v0.3.0
 
