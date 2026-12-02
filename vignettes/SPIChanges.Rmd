@@ -115,37 +115,37 @@ The gamma distributions are fitted to rainfall data using Generalized Additive M
 This fitting process is based on the maximum likelihood method (@McCullagh2018) and considers the following increasingly complex functions (candidate models).
 Further information on GAMLSS can be found in (@Rigby2005).
 
-Model 1 (stationary): The mean (µ) and dispersion (δ) of the distribution are constant over time.
+Model 1 (stationary): The mean (mu) and dispersion (sigma) of the distribution are constant over time.
 
-Model 2 (homoscedastic): Only µ is allowed to vary over time linearly.
+Model 2 (homoscedastic): Only mu is allowed to vary over time linearly.
 
-Model 3: Only δ is allowed to vary over time linearly.
+Model 3: Only sigma is allowed to vary over time linearly.
 
-Model 4: Both µ and δ are allowed to vary over time linearly.
+Model 4: Both mu and sigma are allowed to vary over time linearly.
 
-Model 5 (homoscedastic): Only µ is allowed to vary over time non-linearly with a quadratic polynomial function.
+Model 5 (homoscedastic): Only mu is allowed to vary over time non-linearly with a quadratic polynomial function.
 
-Model 6: Only δ is allowed to vary over time non-linearly with a quadratic polynomial function.
+Model 6: Only sigma is allowed to vary over time non-linearly with a quadratic polynomial function.
 
-Model 7: µ is allowed to vary over time non-linearly with a quadratic polynomial function; δ is allowed to vary over time linearly.
+Model 7: mu is allowed to vary over time non-linearly with a quadratic polynomial function; sigma is allowed to vary over time linearly.
 
-Model 8: µ is allowed to vary over time linearly; δ is allowed to vary over time non-linearly with a quadratic polynomial function.
+Model 8: mu is allowed to vary over time linearly; sigma is allowed to vary over time non-linearly with a quadratic polynomial function.
 
-Model 9: Both µ and δ are allowed to vary over time non-linearly with a quadratic polynomial function.
+Model 9: Both mu and sigma are allowed to vary over time non-linearly with a quadratic polynomial function.
 
-Model 10: Only µ is allowed to vary over time non-linearly with a cubic polynomial function.
+Model 10: Only mu is allowed to vary over time non-linearly with a cubic polynomial function.
 
-Model 11: Only δ is allowed to vary over time non-linearly with a cubic polynomial function.
+Model 11: Only sigma is allowed to vary over time non-linearly with a cubic polynomial function.
 
-Model 12: µ is allowed to vary over time non-linearly with a cubic polynomial function; δ is allowed to vary over time linearly.
+Model 12: mu is allowed to vary over time non-linearly with a cubic polynomial function; sigma is allowed to vary over time linearly.
 
-Model 13: µ is allowed to vary over time linearly; δ is allowed to vary over time non-linearly with a cubic polynomial function.
+Model 13: mu is allowed to vary over time linearly; sigma is allowed to vary over time non-linearly with a cubic polynomial function.
 
-Model 14: µ is allowed to vary over time non-linearly with a cubic polynomial function; δ is allowed to vary over time non-linearly with a quadratic polynomial function.
+Model 14: mu is allowed to vary over time non-linearly with a cubic polynomial function; sigma is allowed to vary over time non-linearly with a quadratic polynomial function.
 
-Model 15: µ is allowed to vary over time non-linearly with a quadratic polynomial function; δ is allowed to vary over time non-linearly with a cubic polynomial function.
+Model 15: mu is allowed to vary over time non-linearly with a quadratic polynomial function; sigma is allowed to vary over time non-linearly with a cubic polynomial function.
 
-Model 16: µ is allowed to vary over time non-linearly with a cubic polynomial function; δ is allowed to vary over time non-linearly with a cubic polynomial function.
+Model 16: mu is allowed to vary over time non-linearly with a cubic polynomial function; sigma is allowed to vary over time non-linearly with a cubic polynomial function.
 
 The gamma distribution has two parameters: the shape and scale.
 Their relationships with the mean (mu) and dispersion (sigma) are given by equations 1 and 2.

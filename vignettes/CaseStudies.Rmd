@@ -73,14 +73,14 @@ The *\$model.selection* output field identifies the gamma-based models selected 
 
 -   **Non-Stationary Models:**
 
-    -   **Model 2:** Selected for six quasi-weekly periods (January and July). This model describes a linear change in the μ parameter, corresponding to the mean of the precipitation frequency distribution.\
-    -   **Model 3:** Selected for five quasi-weekly periods (June, July, September, and December). This model indicates a linear change in the δ parameter, representing the coefficient of variation, which suggests changes in dispersion while the mean remained constant.\
-    -   **Model 4:** Selected for the 4th quasi-week of December. This model shows linear changes in both μ and δ.
+    -   **Model 2:** Selected for six quasi-weekly periods (January and July). This model describes a linear change in the mu parameter, corresponding to the mean of the precipitation frequency distribution.\
+    -   **Model 3:** Selected for five quasi-weekly periods (June, July, September, and December). This model indicates a linear change in the sigma parameter, representing the coefficient of variation, which suggests changes in dispersion while the mean remained constant.\
+    -   **Model 4:** Selected for the 4th quasi-week of December. This model shows linear changes in both mu and sigma.
 
 -   **Nonlinear Models:**
 
-    -   **Model 6:** Selected for the 1st quasi-week of September, indicating a quadratic change in the δ parameter.\
-    -   **Model 11:** Selected for the 2nd and 3rd quasi-weeks of March, indicating a cubic change in the δ parameter.
+    -   **Model 6:** Selected for the 1st quasi-week of September, indicating a quadratic change in the sigma parameter.\
+    -   **Model 11:** Selected for the 2nd and 3rd quasi-weeks of March, indicating a cubic change in the sigma parameter.
 
 In summary, the *\$model.selection* output highlights the prevalence of stationary models while also capturing specific periods with notable changes in mean or dispersion of the rainfall frequency distributions.
 Figure 1 depicts the selected models for each quasi-week period.
@@ -126,168 +126,29 @@ fig1
 ### \$Statistics
 
 While *\$model.selection* identifies the quasi-weekly periods where the SPIChanges() function selected non-stationary models, the *\$Statistics* output field provides detailed insights into how the parameters of the gamma-based models changed from 1827 to 2020.
-Specifically, *\$Statistics* illustrates the year-to-year changes in the magnitude of these parameters (Figure 2).
+Specifically, *\$Statistics* illustrates the year-to-year changes in the magnitude of these parameters.
 
 #### Key Observations:
 
 1.  **Quasi-Weekly Periods with Model 2:**
-    -   The four quasi-weekly periods in **January** (Winter season) exhibited changes toward rainier conditions, as reflected by an increase in the μ parameter.\
-    -   Conversely, the 3rd and 4th quasi-weeks of **July** (Summer season) demonstrated changes toward drier conditions, with a decrease in the μ parameter.
+    -   The four quasi-weekly periods in **January** (Winter season) exhibited changes toward rainier conditions, as reflected by an increase in the mu parameter.\
+    -   Conversely, the 3rd and 4th quasi-weeks of **July** (Summer season) demonstrated changes toward drier conditions, with a decrease in the mu parameter.
 2.  **Quasi-Weekly Periods with Model 3:**
-    -   The 4th quasi-week of **June**, the 1st and 2nd quasi-weeks of **July**, and the 3rd quasi-week of **September** showed increasing δ parameter values. This indicates that the dispersion of these precipitation distributions expanded over time, while their mean values remained constant.\
-    -   In contrast, the 2nd quasi-week of **December** exhibited a decrease in the δ parameter, signifying a reduction in dispersion over time.
+    -   The 4th quasi-week of **June**, the 1st and 2nd quasi-weeks of **July**, and the 3rd quasi-week of **September** showed increasing sigma parameter values. This indicates that the dispersion of these precipitation distributions expanded over time, while their mean values remained constant.\
+    -   In contrast, the 2nd quasi-week of **December** exhibited a decrease in the sigma parameter, signifying a reduction in dispersion over time.
 3.  **Quasi-Weekly Periods with Model 6:**
-    -   In the 1st quasi-week of **September**, the δ parameter increased from 1827 to the mid-1940s, followed by a slower decrease until 2019. Overall, the δ parameter showed an upward trend over the 193-year period.
+    -   In the 1st quasi-week of **September**, the sigma parameter increased from 1827 to the mid-1940s, followed by a slower decrease until 2019. Overall, the sigma parameter showed an upward trend over the 193-year period.
 4.  **Quasi-Weekly Periods with Model 11:**
-    -   For the 2nd and 3rd quasi-weeks of **March**, the δ parameter displayed a complex trajectory:
+    -   For the 2nd and 3rd quasi-weeks of **March**, the sigma parameter displayed a complex trajectory:
         -   **1827 to \~1885:** Decreased.\
         -   **1885 to Late 1960s:** Increased.\
         -   **Late 1960s to 2019:** Decreased again.\
-    -   Over the entire series (1827–2019), the δ parameter experienced an overall decline, particularly from the middle of the series (approximately 1923) to 2019.
+    -   Over the entire series (1827–2019), the sigma parameter experienced an overall decline, particularly from the middle of the series (approximately 1923) to 2019.
 
-```{r year-to-year changes, fig.width=10, fig.height=5}
-library(dplyr)
-library(ggplot2)
-library(patchwork)
-library(purrr)
-
-# Define constants
-eixo.x.years <- 1827L:2019L
-
-# Define conditions
-conditions <- list(
-  jan1 = list(Month = 1, quasiWeek = 1, col = 4),
-  jan2 = list(Month = 1, quasiWeek = 2, col = 4),
-  jan3 = list(Month = 1, quasiWeek = 3, col = 4),
-  jan4 = list(Month = 1, quasiWeek = 4, col = 4),
-  jul3 = list(Month = 7, quasiWeek = 3, col = 4),
-  jul4 = list(Month = 7, quasiWeek = 4, col = 4),
-  dec4mu = list(Month = 12, quasiWeek = 4, col = 4),
-  jun4 = list(Month = 6, quasiWeek = 4, col = 5),
-  jul1 = list(Month = 7, quasiWeek = 1, col = 5),
-  jul2 = list(Month = 7, quasiWeek = 2, col = 5),
-  sep3 = list(Month = 9, quasiWeek = 3, col = 5),
-  dec2 = list(Month = 12, quasiWeek = 2, col = 5),
-  dec4 = list(Month = 12, quasiWeek = 4, col = 5),
-  mar2 = list(Month = 3, quasiWeek = 2, col = 5),
-  mar3 = list(Month = 3, quasiWeek = 3, col = 5),
-  sep1 = list(Month = 9, quasiWeek = 1, col = 5)
-)
-
-# Extract data using purrr::map
-results <- map(names(conditions), ~ {
-  cond <- conditions[[.x]]
-  Oxford.Changes$Statistics %>%
-    filter(Month == cond$Month, quasiWeek == cond$quasiWeek) %>%
-    pull(cond$col)
-}) %>% set_names(names(conditions))
-
-# Assign results to variables
-list2env(results, envir = .GlobalEnv)
-
-# Adjust jan4
-jan4 <- head(jan4, -1)
-
-# Combine data into a single dataframe
-df2 <- data.frame(
-  ano = rep(eixo.x.years, length.out = length(unlist(results))),
-  valores = unlist(results),
-  line = rep(names(results), lengths(results)),
-  letra = rep(c("a", "b", "c"), times = c(
-    sum(lengths(results[1:7])),
-    sum(lengths(results[8:13])),
-    sum(lengths(results[14:16]))
-  ))
-)
-
-# Recode `line` for better readability
-df2 <- df2 %>%
-  mutate(line = recode(line,
-    "jan1" = "Jan (1st quasi-week)",
-    "jan2" = "Jan (2nd quasi-week)",
-    "jan3" = "Jan (3rd quasi-week)",
-    "jan4" = "Jan (4th quasi-week)",
-    "jul1" = "Jul (1st quasi-week)",
-    "jul2" = "Jul (2nd quasi-week)",
-    "jul3" = "Jul (3rd quasi-week)",
-    "jul4" = "Jul (4th quasi-week)",
-    "jun4" = "Jun (4th quasi-week)",
-    "sep1" = "Sep (1st quasi-week)",
-    "sep3" = "Sep (3rd quasi-week)",
-    "dec2" = "Dec (2nd quasi-week)",
-    "dec4" = "Dec (4th quasi-week)",
-    "mar2" = "Mar (2nd quasi-week)",
-    "mar3" = "Mar (3rd quasi-week)"
-  ))
-
-# Define colors
-cores <- c(
-  "Jan (1st quasi-week)" = "blue",
-  "Jan (2nd quasi-week)" = "gold",
-  "Jan (3rd quasi-week)" = "firebrick",
-  "Jan (4th quasi-week)" = "black",
-  "Jul (3rd quasi-week)" = "cyan",
-  "Jul (4th quasi-week)" = "red",
-  "Dec (4th quasi-week)" = "#1f77b4",
-  "Jun (4th quasi-week)" = "#7f7f7f",
-  "Jul (1st quasi-week)" = "#008080",
-  "Jul (2nd quasi-week)" = "#8B4513",
-  "Sep (3rd quasi-week)" = "#4B0082",
-  "Dec (2nd quasi-week)" = "#ffbb78",
-  "Mar (2nd quasi-week)" = "#9467bd",
-  "Mar (3rd quasi-week)" = "#bcbd22",
-  "Sep (1st quasi-week)" = "#c49c94"
-)
-
-# Function to create plots (updated with legend.position.inside)
-create_plot <- function(data, y_limits, y_breaks, y_lab, title) {
-  ggplot(data) +
-    aes(x = ano, y = valores, colour = line) +
-    geom_line(linewidth = 1.0) +
-    scale_color_manual(values = cores) +
-    theme_bw() +
-    theme(
-      legend.position.inside = c(0.9, 0.3),  # Updated here
-      legend.title = element_blank(),
-      legend.key.size = unit(0.1, "cm"),
-      legend.box.spacing = unit(0.1, "cm"),
-      legend.direction = "horizontal",
-      legend.box = "horizontal",
-      legend.background = element_blank(),
-      legend.text = element_text(size = 9),
-      legend.key.width = unit(1, "cm"),
-      axis.title.y = element_text(size = 9, face = "bold"),
-      strip.text = element_text(face = "bold", size = 12),
-      plot.margin = margin(3, 3, 3, 3),
-      axis.title.x = element_blank(),
-      axis.text.x = element_blank()
-    ) +
-    scale_x_continuous(breaks = seq(1827, 2019, by = 25)) +
-    scale_y_continuous(limits = y_limits, breaks = y_breaks) +
-    ylab(y_lab) +
-    ggtitle(title) +
-    guides(colour = guide_legend(ncol = 2))
-}
-
-# Create plots
-plot_a <- create_plot(df2 %>% filter(letra == "a"), c(0, 100), seq(0, 100, by = 20), "mean parameter \n (μ) GAMLSS", "A")
-plot_b <- create_plot(df2 %>% filter(letra == "b"), c(0, 1), seq(0, 1, by = 0.2), "dispersion parameter \n (δ) GAMLSS", "B")
-plot_c <- create_plot(df2 %>% filter(letra == "c"), c(0, 2), seq(0, 2, by = 0.4), "dispersion parameter \n (δ) GAMLSS", "C") +
-  labs(caption  = "Figure 2. Year-to-year changes in the dispersion parameter of gamma-based models estimated from
-       monthly precipitation records of the Radcliffe Observatory site in Oxford-UK.
-       (A) linear changes in the μ parameter
-       (B) linear changes in the δ parameter
-       (C) nonlinear changes in the δ parameter") +
-  theme(axis.title.x = element_text(size = 10, face = "bold"), plot.caption = element_text(hjust = 0, size = 10, color = "black", lineheight = 1.0))
-
-# Combine plots
-fig2 <- plot_a + plot_b + plot_c + plot_layout(ncol = 1, heights = c(1.3, 1.3, 1))
-fig2
-```
 
 ### \$Changes.Freq.Drought
 
-The *\$Changes.Freq.Drought* output field evaluates how temporal changes in the parameters of the GAMLSS models impacted the probability of drought occurrence in Oxford (Figure 3).
+The *\$Changes.Freq.Drought* output field evaluates how temporal changes in the parameters of the GAMLSS models impacted the probability of drought occurrence in Oxford (Figure 2).
 
 #### Key Observations:
 
@@ -385,7 +246,7 @@ plot_3b <- generate_plot(
   color_map[c("stat", "nonstat")],
   c("Stationary Normal Rain", "NonStationary Normal Rain")
 ) +
-  labs(caption = "Figure 3. Year-to-year changes in drought frequency estimated from 
+  labs(caption = "Figure 2. Year-to-year changes in drought frequency estimated from 
        quasi-weekly precipitation records of the Radcliffe Observatory site in Oxford-UK. 
        (A) Percentual changes in the frequency of moderate, severe, and extreme droughts.
        (B) Changes in the normal precipitation amount for stationary and nonstationary normality assumptions.") +
@@ -423,7 +284,7 @@ Similar results were seen in the 3rd quasi-week period of September (Table 1).
 ## Interpreting the Output Data Fields from the “Oxford.Changes.linear”
 
 The interpretation of the output data fields **\$model.selection**, **\$Statistics**, **\$Changes.Freq.Drought**, and **\$data.week** from the “Oxford.Changes.linear” data frame is similar to those from the “Oxford.Changes” data frame, described in Figure 1.
-However, since “Oxford.Changes.linear” was calculated with the argument `only.linear` of the `SPIChanges()` function set to `"Yes"`, only 4 models (a stationary and three linear gamma-based models) were considered to describe changes in the rainfall patterns in Oxford (Figure 4), UK.
+However, since “Oxford.Changes.linear” was calculated with the argument `only.linear` of the `SPIChanges()` function set to `"Yes"`, only 4 models (a stationary and three linear gamma-based models) were considered to describe changes in the rainfall patterns in Oxford (Figure 3), UK.
 As with the output data fields of the "Oxford.Changes" data frame, the outputs of “Oxford.Changes.linear” also indicate that most of the quasi-weekly periods did not exhibit significant changes in the frequency of meteorological droughts, see below.
 
 ```{r selected linear models, fig.width=8, fig.height=5}
@@ -445,7 +306,7 @@ fig4 <- ggplot(df) +
     "4" = "#4682B4"
   )) +
   theme_bw() +
-  labs(x = "Months", y = "quasi-week", fill = NULL, title = "only.linear = 'Yes'", caption = "Figure 4. Gamma-based models selected by the SPIChanges package. The plot corresponds to \n setting the `only.linear`  argument of the SPIChanges() function to `Yes`. Monthly precipitation series \n recorded at the  Radcliffe Observatory site  in Oxford-UK (January 1827 to January 2020).") +
+  labs(x = "Months", y = "quasi-week", fill = NULL, title = "only.linear = 'Yes'", caption = "Figure 3. Gamma-based models selected by the SPIChanges package. The plot corresponds to \n setting the `only.linear`  argument of the SPIChanges() function to `Yes`. Monthly precipitation series \n recorded at the  Radcliffe Observatory site  in Oxford-UK (January 1827 to January 2020).") +
   scale_x_continuous(breaks = 1:12, labels = c("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")) +
   geom_text(aes(label = valores), color = "black", size = 3, fontface = "bold") +
   theme(
@@ -468,16 +329,16 @@ This output data field indicates that **34 out of 48 quasi-weekly periods** did 
 
 This data field also reveals the following:
 
--   **Model 2**, which describes a linear change only in the μ parameter of the gamma-based models, was selected for:
+-   **Model 2**, which describes a linear change only in the mu parameter of the gamma-based models, was selected for:
     -   The four quasi-weeks of January\
     -   The 3rd and 4th quasi-weeks of July
--   **Model 3**, which shows a linear change only in the δ parameter of the gamma distribution, was selected for:
+-   **Model 3**, which shows a linear change only in the sigma parameter of the gamma distribution, was selected for:
     -   The 3rd quasi-week of March\
     -   The 4th quasi-week of June\
     -   The 1st and 2nd quasi-weeks of July\
     -   The 1st and 3rd quasi-weeks of September\
     -   The 2nd quasi-week of December
--   **Model 4**, which describes a linear change in both the μ and δ parameters of the gamma-based models, was selected for:
+-   **Model 4**, which describes a linear change in both the mu and sigma parameters of the gamma-based models, was selected for:
     -   The 4th quasi-week of December
 
 These findings indicate that while many periods were stationary, significant linear changes in rainfall patterns were observed in specific quasi-weekly periods.
@@ -490,7 +351,7 @@ In other words, different nonstationary models were selected for the 3rd quasi-w
 -   When `only.linear = No`, models 11 and 6 were chosen for these periods, respectively.
 -   When `only.linear = Yes`, model 3 was selected for both periods.
 
-It is important to note that these three models (11, 6, and 3) all assume that only the δ parameter changes over time.
+It is important to note that these three models (11, 6, and 3) all assume that only the sigma parameter changes over time.
 However, setting `only.linear = No` provided a more complete (non-linear) description of how the dispersion of the precipitation frequency distributions changed from 1827 to 2019.
 
 The major difference between using `only.linear = No` and `only.linear = Yes` is observed in the 2nd quasi-week of March.
