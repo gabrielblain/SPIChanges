@@ -191,6 +191,13 @@ rainTS4 <- TSaggreg(daily.rain = daily.rain,
 
 ``` r
 Change_SPI <- SPIChanges(rain.at.TS = rainTS4, only.linear = "Yes")
+```
+
+    ## Warning in SPIChanges(rain.at.TS = rainTS4, only.linear = "Yes"): rainfall
+    ## series Month 9 Week 1 has more than 6.7% of zeros. In this situation the SPI
+    ## cannot assume values lower than -1.5
+
+``` r
 head(Change_SPI$data.week)
 ```
 
@@ -273,6 +280,13 @@ rainTS4 <- TSaggreg(daily.rain = daily.rain,
 
 ``` r
 Change_SPI <- SPIChanges(rain.at.TS = rainTS4, only.linear = "No")
+```
+
+    ## Warning in SPIChanges(rain.at.TS = rainTS4, only.linear = "No"): rainfall
+    ## series Month 9 Week 1 has more than 6.7% of zeros. In this situation the SPI
+    ## cannot assume values lower than -1.5
+
+``` r
 head(Change_SPI$data.week)
 ```
 
