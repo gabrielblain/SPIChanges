@@ -1,5 +1,3 @@
-# SPIChanges 0.4.0
-
 # SPIChanges v0.4.0
 
 ## Minor Changes
